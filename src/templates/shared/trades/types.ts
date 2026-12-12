@@ -7,7 +7,9 @@ export type TradesPageRoute =
   | 'areas'
   | 'suburb'
   | 'about'
-  | 'contact';
+  | 'contact'
+  | 'privacy'
+  | 'terms';
 
 export interface TradeThemeTokens {
   /** Deep primary brand colour (headings, primary buttons, dark contrast cards) */
@@ -245,4 +247,10 @@ export interface TradesSiteConfig {
     }>;
   };
   faqs: TradeFaq[];
+  legal?: {
+    /** Governing state/territory (defaults to Australia / client region) */
+    jurisdiction?: string;
+    /** Optional client-specific trade terms clauses rendered on /terms */
+    customTerms?: string[];
+  };
 }

@@ -160,11 +160,29 @@ export function TradesFooter({config, onNavigate}: TradesFooterProps) {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65">
-          <div>
-            © {new Date().getFullYear()} {config.brandName}. All rights reserved.
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1.5">
+            <span>
+              © {new Date().getFullYear()} {config.brandName}. All rights reserved.
+            </span>
+            <button
+              type="button"
+              onClick={() => onNavigate('privacy')}
+              className="text-white/75 hover:text-white underline underline-offset-4 cursor-pointer"
+            >
+              Privacy Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('terms')}
+              className="text-white/75 hover:text-white underline underline-offset-4 cursor-pointer"
+            >
+              Terms &amp; Conditions
+            </button>
           </div>
           <a
-            href="/"
+            href="https://vulx.com.au"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-white/80 hover:text-white transition-colors font-medium"
           >
             <span>Website built &amp; managed by</span>

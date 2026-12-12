@@ -8,6 +8,7 @@ import {TradesAboutPage} from './pages/TradesAboutPage';
 import {TradesAreasPage} from './pages/TradesAreasPage';
 import {TradesContactPage} from './pages/TradesContactPage';
 import {TradesHomePage} from './pages/TradesHomePage';
+import {TradesLegalPage} from './pages/TradesLegalPage';
 import {TradesProjectsPage} from './pages/TradesProjectsPage';
 import {TradesServicesPage} from './pages/TradesServicesPage';
 import {TradesSuburbPage} from './pages/TradesSuburbPage';
@@ -53,6 +54,10 @@ function resolvePageFromPathname(
       return 'about';
     case '/contact':
       return 'contact';
+    case '/privacy':
+      return 'privacy';
+    case '/terms':
+      return 'terms';
     default:
       return 'home';
   }
@@ -204,6 +209,13 @@ export function TradesTemplateShell({
               <TradesContactPage
                 config={config}
                 preselectedServiceId={selectedServiceId}
+              />
+            )}
+            {(currentPage === 'privacy' || currentPage === 'terms') && (
+              <TradesLegalPage
+                config={config}
+                mode={currentPage}
+                onNavigate={handleNavigate}
               />
             )}
           </motion.div>

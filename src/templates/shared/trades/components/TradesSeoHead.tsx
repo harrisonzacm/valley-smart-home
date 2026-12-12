@@ -15,6 +15,8 @@ const pageTitleSuffix: Record<TradesPageRoute, string> = {
   suburb: '',
   about: 'About & Licences',
   contact: 'Free Quote & Contact',
+  privacy: 'Privacy Policy',
+  terms: 'Terms & Conditions',
 };
 
 const tradeRoleLabel: Record<TradesSiteConfig['industry'], string> = {

@@ -440,4 +440,14 @@ export const valleySmartHomeConfig: TradesSiteConfig = {
         'We provide a thorough consultation to explain your available options so you can choose the scope of work that is right for your home and your budget.',
     },
   ],
+  legal: {
+    jurisdiction: 'Queensland, Australia',
+    customTerms: [
+      '1. Definitions: "Contractor" means Valley Smart Home & Electrical Pty Ltd (ABN 98 641 873 814, QLD Electrical Lic. #87008). "Customer" means the person(s) ordering the Works as specified in any quotation, invoice, or order.',
+      '2. Acceptance: The Customer is taken to have exclusively accepted and is bound by these terms and conditions upon placing an order or accepting delivery of any Works or Materials.',
+      '3. Price & Quotations: Written quotations are binding for thirty (30) days unless otherwise stated. Prices exclude GST unless expressly noted.',
+      '4. Variations & Hidden Site Conditions: The Contractor reserves the right to adjust the Price where variations to Works or Materials are requested, or where hidden/unidentifiable site conditions (such as rock barriers, concrete reinforcement, or concealed wiring/pipes) are discovered on commencement.',
+      '5. Deposits & Payment: A deposit may be required at the Contractor’s discretion. Unless otherwise agreed, payment is due on completion of Works, by progress payments, or within seven (7) days of invoice.',
+    ],
+  },
 };
