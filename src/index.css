@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-forest: #182923;
+  --color-ivory: #F7F6F2;
+  --color-sage: #A6B3A0;
+  --color-pastel-sage: #D8E2D2;
+  --color-pastel-clay: #EAD6C8;
+  --color-pastel-oat: #EFECE4;
+  --color-charcoal: #292E2B;
+  --color-copper: #B77955;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F7F6F2;
+    color: #292E2B;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #B77955;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.studio-ambient-dark {
+  background-color: #182923;
+  background-image:
+    radial-gradient(ellipse 70% 60% at 88% 12%, rgba(166, 179, 160, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 12% 92%, rgba(183, 121, 85, 0.16) 0%, transparent 60%);
+}
+
+.studio-ambient-pastel {
+  background-color: #EFECE4;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 10% 15%, rgba(216, 226, 210, 0.7) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 90% 85%, rgba(234, 214, 200, 0.65) 0%, transparent 65%);
+}
