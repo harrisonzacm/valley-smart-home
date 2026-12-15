@@ -12,12 +12,19 @@ import {TradesLegalPage} from './pages/TradesLegalPage';
 import {TradesProjectsPage} from './pages/TradesProjectsPage';
 import {TradesServicesPage} from './pages/TradesServicesPage';
 import {TradesSuburbPage} from './pages/TradesSuburbPage';
+import {ComponentType} from 'react';
 import {TradesPageRoute, TradesSiteConfig} from './types';
 
 interface TradesTemplateShellProps {
   config: TradesSiteConfig;
   /** Optional base path prefix (e.g. "/clients/scenery-landscape-maintenance" or "" for standalone) */
   basePath?: string;
+  /** Optional bespoke home page for a specific client */
+  HomeOverride?: ComponentType<{
+    config: TradesSiteConfig;
+    onNavigate: (page: TradesPageRoute, serviceId?: string) => void;
+    onSelectSuburb: (suburbSlug: string) => void;
+  }>;
 }
 
 function getInitialSuburbSlug(config: TradesSiteConfig): string | undefined {
@@ -83,6 +90,7 @@ function buildPathForPage(
 export function TradesTemplateShell({
   config,
   basePath = '',
+  HomeOverride,
 }: TradesTemplateShellProps) {
   const initialSuburb = getInitialSuburbSlug(config);
   const [currentPage, setCurrentPage] = useState<TradesPageRoute>(() =>
@@ -171,13 +179,20 @@ export function TradesTemplateShell({
             exit={{opacity: 0, y: -6}}
             transition={{duration: 0.18, ease: [0.16, 1, 0.3, 1]}}
           >
-            {currentPage === 'home' && (
+            {currentPage === 'home' &&
+              (HomeOverride ? (
+                <HomeOverride
+                  config={config}
+                  onNavigate={handleNavigate}
+                  onSelectSuburb={handleSelectSuburb}
+                />
+              ) : (
               <TradesHomePage
                 config={config}
                 onNavigate={handleNavigate}
                 onSelectSuburb={handleSelectSuburb}
               />
-            )}
+            ))}
             {currentPage === 'services' && (
               <TradesServicesPage
                 config={config}
